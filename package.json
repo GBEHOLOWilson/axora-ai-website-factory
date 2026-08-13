@@ -1,0 +1,21 @@
+{
+  "name": "axora-ai-website-factory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Website Factory — EPITNET 2026 (ITNET Technologies x EPITECH Afrique). Monorepo: React frontend, Vercel serverless API, and the TECH ONE Security Engine (9 layers).",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build --workspace=packages/prompt-security --workspace=packages/ai-output-validation --workspace=packages/code-security --workspace=packages/security-assessment --workspace=packages/build-security --workspace=packages/image-security --workspace=packages/deployment-compatibility --workspace=packages/runtime-security",
+    "test:packages": "npm run test --workspace=packages/prompt-security --workspace=packages/ai-output-validation --workspace=packages/code-security --workspace=packages/security-assessment --workspace=packages/build-security --workspace=packages/image-security --workspace=packages/deployment-compatibility --workspace=packages/runtime-security"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "tsx": "^4.7.0",
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

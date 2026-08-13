@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+web/build/
+.vercel
+*.log
+.DS_Store
+
+# Note : dist/ des 4 packages sécurité câblés (prompt-security,
+# ai-output-validation, code-security, security-assessment) est
+# volontairement COMMIT (pas ignoré) pour fiabiliser le build Vercel du jour
+# du déploiement — la source de vérité reste le .ts, dist/ est régénérable
+# via `npm run build:packages`.
+
+.vercel
+.env*
+!.env.example

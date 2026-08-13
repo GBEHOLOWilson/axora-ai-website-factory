@@ -1,0 +1,11 @@
+{
+  "name": "infrastructure-assurance",
+  "version": "1.0.0",
+  "description": "Layer 9 of the Security Engine: DAST probe, CI/CD pipeline verification, Wayhost infrastructure checklist. Not wired into the live generation pipeline yet (needs a live Wayhost VPS/API to be meaningful). (package.json added during EPITNET integration — missing from the original delivery.)",
+  "main": "index.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "license": "UNLICENSED"
+}

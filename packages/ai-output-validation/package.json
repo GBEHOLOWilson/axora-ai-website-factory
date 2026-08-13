@@ -1,0 +1,12 @@
+{
+  "name": "ai-output-validation",
+  "version": "1.0.0",
+  "description": "Layer 2 of the Security Engine: validates and sanitizes every LLM output before it reaches the Project Builder.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "license": "UNLICENSED"
+}

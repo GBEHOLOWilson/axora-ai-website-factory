@@ -1,0 +1,26 @@
+/**
+ * index.ts
+ *
+ * Public entry point of the prompt-security module.
+ *
+ * Downstream code (the AI Gateway) should only ever import from this
+ * file — internal files are implementation detail and may change
+ * without breaking consumers, as long as this surface stays stable.
+ */
+export * from "./types/PromptSecurityTypes";
+export * from "./interfaces";
+export { PromptRules } from "./PromptRules";
+export { PromptAnalyzer } from "./PromptAnalyzer";
+export { PromptCleaner } from "./PromptCleaner";
+export { PromptPolicy } from "./PromptPolicy";
+export { PromptRiskScore } from "./PromptRiskScore";
+export { PromptLogger } from "./PromptLogger";
+export { PromptReport } from "./PromptReport";
+export { PromptSecurityService } from "./PromptSecurityService";
+import { IPromptSecurityService } from "./interfaces";
+/**
+ * Factory that wires the default production implementation together.
+ * No DI framework is used (keeps the hackathon MVP dependency-light);
+ * this single function is the composition root for the module.
+ */
+export declare function createPromptSecurityService(): IPromptSecurityService;

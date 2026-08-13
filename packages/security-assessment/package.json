@@ -1,0 +1,12 @@
+{
+  "name": "security-assessment-report",
+  "version": "1.0.0",
+  "description": "Layer 8 of the Security Engine: aggregates Layers 1-7 into a single verdict and report. (package.json added during EPITNET integration — missing from the original delivery.)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "license": "UNLICENSED"
+}

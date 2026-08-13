@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm install --prefix web && npm run build --prefix web",
+  "outputDirectory": "web/build",
+  "functions": {
+    "api/*.js": { "maxDuration": 60 }
+  },
+  "rewrites": [
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

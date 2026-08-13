@@ -1,0 +1,12 @@
+{
+  "name": "code-security",
+  "version": "1.0.0",
+  "description": "Layer 3 of the Security Engine: audits the fully assembled generated project for security anti-patterns.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "deployment-compatibility-engine",
+  "version": "1.0.0",
+  "description": "Layer 6 of the Security Engine: verifies the validated project will actually run once deployed on the selected Wayhost offer.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "license": "UNLICENSED"
+}

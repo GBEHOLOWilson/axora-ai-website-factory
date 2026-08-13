@@ -1,0 +1,16 @@
+{
+  "name": "@tech-one/runtime-security",
+  "version": "1.0.0",
+  "description": "Layer 7 of the TECH ONE Security Engine: post-deployment runtime defense posture checks.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.6.0"
+  }
+}
