@@ -16,29 +16,29 @@ Ce dépôt est le résultat de la fusion de trois livrables développés sépar�
 
 | Fonctionnalité | Statut |
 |---|---|
-| Chat conversationnel (Gemini) | ✅ Implémenté |
-| Génération de site + assemblage projet complet (HTML/serveur/Docker) | ✅ Implémenté |
-| Téléchargement du projet complet en `.zip` | ✅ Implémenté |
-| Comptes utilisateurs (Supabase Auth, email + mot de passe) | ✅ Implémenté et testé en production |
-| Landing page + redirection post-connexion vers l'app | ✅ Implémenté |
-| Historique des générations (persisté, scopé par utilisateur, RLS) | ✅ Implémenté et testé en production |
-| Validation par section (checklist Accueil/À propos/Services/Contact...) | ✅ Implémenté |
-| Modification du site après génération par instruction en langage naturel | ✅ Implémenté (`/api/refine-mockup`) |
-| Galerie de modèles ("Modèles" — prompts pré-écrits par métier) | ✅ Implémenté |
-| Explorer (navigateur de l'historique complet, avec recherche) | ✅ Implémenté |
-| Catalogue produits pour les prompts e-commerce (`data-section="products"`) | ✅ Implémenté, ⚠️ non confirmé par un test Gemini réel (quota épuisé pendant le test) |
-| Prompt Security (avant l'appel au modèle) | ✅ Implémenté et branché |
-| AI Output Validation (sur le HTML généré) | ✅ Implémenté et branché |
-| Code Security (scan du HTML) | ✅ Implémenté et branché |
-| Build Security (scan package.json + lockfile) | ✅ Implémenté et branché |
-| Image Security (scan statique du Dockerfile) | ✅ Implémenté et branché |
-| Deployment Compatibility (le projet assemblé est-il déployable ?) | ✅ Implémenté et branché |
-| Runtime Security (scan du serveur Fastify généré) | ✅ Implémenté et branché |
-| Security Assessment Report (score + verdict réel sur 7 couches, visible dans l'UI) | ✅ Implémenté et branché |
-| Rate limiting | ⚠️ Best-effort (mémoire locale, non distribué — voir Limitations) |
-| Infrastructure Assurance (DAST, pare-feu/SSH/DNS Wayhost) | 🟡 Code réel et testé dans `packages/`, **non branché** (nécessite un accès réel à un VPS/API Wayhost) |
-| Paiement / Mobile Money (Orange Money, MTN, Wave) | ❌ **Bloqueur externe** : nécessite un compte marchand + identifiants API que je ne peux ni créer ni obtenir moi-même. Pas de faux bouton "Payer" — voir Limitations. |
-| Checkout / catalogue complet type e-commerce (panier, stock, commandes) | ❌ Hors scope — voir Roadmap |
+| Chat conversationnel (Gemini) | Implémenté |
+| Génération de site + assemblage projet complet (HTML/serveur/Docker) | Implémenté |
+| Téléchargement du projet complet en `.zip` | Implémenté |
+| Comptes utilisateurs (Supabase Auth, email + mot de passe) | Implémenté et testé en production |
+| Landing page + redirection post-connexion vers l'app | Implémenté |
+| Historique des générations (persisté, scopé par utilisateur, RLS) | Implémenté et testé en production |
+| Validation par section (checklist Accueil/À propos/Services/Contact...) | Implémenté |
+| Modification du site après génération par instruction en langage naturel | Implémenté (`/api/refine-mockup`) |
+| Galerie de modèles ("Modèles" — prompts pré-écrits par métier) | Implémenté |
+| Explorer (navigateur de l'historique complet, avec recherche) | Implémenté |
+| Catalogue produits pour les prompts e-commerce (`data-section="products"`) | Implémenté, non confirmé par un test Gemini réel (quota épuisé pendant le test) |
+| Prompt Security (avant l'appel au modèle) | Implémenté et branché |
+| AI Output Validation (sur le HTML généré) | Implémenté et branché |
+| Code Security (scan du HTML) | Implémenté et branché |
+| Build Security (scan package.json + lockfile) | Implémenté et branché |
+| Image Security (scan statique du Dockerfile) | Implémenté et branché |
+| Deployment Compatibility (le projet assemblé est-il déployable ?) | Implémenté et branché |
+| Runtime Security (scan du serveur Fastify généré) | Implémenté et branché |
+| Security Assessment Report (score + verdict réel sur 7 couches, visible dans l'UI) | Implémenté et branché |
+| Rate limiting | Best-effort (mémoire locale, non distribué — voir Limitations) |
+| Infrastructure Assurance (DAST, pare-feu/SSH/DNS Wayhost) | Code réel et testé dans `packages/`, **non branché** (nécessite un accès réel à un VPS/API Wayhost) |
+| Paiement / Mobile Money (Orange Money, MTN, Wave) | **Bloqueur externe** : nécessite un compte marchand + identifiants API que je ne peux ni créer ni obtenir moi-même. Pas de faux bouton "Payer" — voir Limitations. |
+| Checkout / catalogue complet type e-commerce (panier, stock, commandes) | Hors scope — voir Roadmap |
 
 ## 3. Architecture
 
@@ -74,7 +74,7 @@ packages/       TECH ONE Security Engine (TypeScript, compilé en dist/)
 - Seul le **HTML** est généré par le modèle. Le reste du projet (package.json, lockfile, serveur Fastify, Dockerfile) est un **template déterministe** écrit dans `api/_lib/projectFiles.js` — pas généré par l'IA. Deux raisons : fiabilité (la config de déploiement ne dépend pas d'un LLM qui peut halluciner) et vitesse (tout générer par IA ferait exploser le temps de réponse, déjà proche du plafond de 60s des fonctions Vercel).
 - La sortie du modèle est traitée comme **non fiable par défaut** : `AIOutputValidationService.validate()` puis `CodeSecurityService.scan()` avant d'être assemblée dans le projet. Si l'une des deux couches bloque, rien n'est transmis.
 - Timeout explicite (`AbortController`, 58s par défaut) sur l'appel Gemini.
-- ⚠️ **Quota Gemini free tier** : 20 requêtes/jour pour `gemini-3.6-flash` sur une clé gratuite. Voir section 15 (Limitations) — point critique pour une démo.
+- **Quota Gemini free tier** : 20 requêtes/jour pour `gemini-3.6-flash` sur une clé gratuite. Voir section 15 (Limitations) — point critique pour une démo.
 
 ## 5. Security Architecture
 
@@ -179,8 +179,8 @@ Déployé sur **Vercel** (Hobby, gratuit, session CLI déjà authentifiée sur l
 
 ## 15. Limitations
 
-- 🔴 **Quota Gemini gratuit : 20 requêtes/jour pour `gemini-3.6-flash`.** Épuisé plusieurs fois pendant les tests de cette intégration (erreur 429 "Quota Gemini journalier atteint", gérée proprement mais pas résolue côté compte). **Avant toute démo, obtenir une clé avec un quota plus élevé ou attendre le renouvellement quotidien** — sinon la démo peut s'arrêter en plein milieu.
-- 🔴 **Paiement / Mobile Money non implémenté — bloqueur externe, pas un choix.** Une intégration réelle (Orange Money, MTN MoMo, Wave) nécessite un compte marchand chez l'opérateur (KYC, souvent immatriculation d'entreprise) et des identifiants API que je ne peux ni créer ni obtenir moi-même. Le catalogue produits généré inclut un CTA "Commander" vers la section contact, jamais un faux bouton "Payer".
+- **Quota Gemini gratuit : 20 requêtes/jour pour `gemini-3.6-flash`.** Épuisé plusieurs fois pendant les tests de cette intégration (erreur 429 "Quota Gemini journalier atteint", gérée proprement mais pas résolue côté compte). **Avant toute démo, obtenir une clé avec un quota plus élevé ou attendre le renouvellement quotidien** — sinon la démo peut s'arrêter en plein milieu.
+- **Paiement / Mobile Money non implémenté — bloqueur externe, pas un choix.** Une intégration réelle (Orange Money, MTN MoMo, Wave) nécessite un compte marchand chez l'opérateur (KYC, souvent immatriculation d'entreprise) et des identifiants API que je ne peux ni créer ni obtenir moi-même. Le catalogue produits généré inclut un CTA "Commander" vers la section contact, jamais un faux bouton "Payer".
 - Le catalogue produits (`data-section="products"`) n'a pas été confirmé par un test Gemini réel — le quota s'est épuisé pendant ce test précis. Le prompt suit le même schéma déjà validé pour les autres sections.
 - Le rate limiting applicatif est en mémoire par instance serverless : pas de protection distribuée fiable (nécessiterait Upstash Redis/Vercel KV).
 - Un seul fichier HTML de contenu par génération — pas de site multi-pages.
